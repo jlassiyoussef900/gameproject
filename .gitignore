@@ -1,0 +1,33 @@
+# Godot 4
+.godot/
+*.translation
+export_presets.cfg.bak
+/build/
+/game/build/
+
+# Godot .NET (only if C# is ever added)
+.mono/
+data_*/
+mono_crash.*.json
+
+# Steam local dev
+steam_appid.txt
+
+# Blender backups
+*.blend1
+*.blend2
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Python (gdtoolkit venv)
+.venv/
+__pycache__/
+
+# Secrets
+.env
+*.pem
