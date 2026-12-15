@@ -1,111 +1,173 @@
 # Game Design Document
 
-> Status: **draft v0.1**. The working title is `gameproject`. Items marked **TBD** are open decisions for the team.
+> Status: **v1.0** (filled in from the design interview, 2026-12-15). Working title: `gameproject`.
+> Story spoilers are kept out of this file. The hidden truth is in the private story bible (kept outside the public repo; ask the team).
+> Chapter-by-chapter detail is in [CHAPTERS.md](CHAPTERS.md).
 
 ## 1. Elevator pitch
 
-Two tiny beings wake up in an enormous, decaying place where they were never meant to be. They are almost always **apart**: on different floors, on either side of a wall, in the foreground and background of the same room. They can see each other through cracks, windows and gaps in the floor, but they can rarely touch. To escape, each must keep changing the other's world. A pulled chain, a shifted shadow or a distraction can make a path for the other one. The deeper they go, the harder the puzzles get, and the more each depends on someone they can barely reach.
+A tiny being has been **split in two**. One half is light, the other is weight. Each half wakes up alone in an enormous, unsettling world that changes from place to place: a giant's house, a drowned town, a lightless underground, a monstrous factory, a decaying theater-carnival. The halves can feel each other and **hear each other's voice inside their heads**, but they never meet. To go on, each has to change the other's world: pull a chain, flood a room, shine a light, make a noise. Sometimes even the voice fades out, and all they have left are glowing marks. Only at the very end do the two halves finally meet and become whole.
 
-**Genre:** 2.5D co-op-only atmospheric horror puzzle-platformer
-**Players:** exactly 2 (online or local co-op). No single-player mode.
-**Platforms:** Windows, Linux (Steam; Steam Deck-friendly)
-**Session length target:** 4–6 hours for the full game. Chapters take 30–60 minutes.
+| | |
+|---|---|
+| **Genre** | 2.5D co-op-only atmospheric horror puzzle-platformer |
+| **Players** | Exactly 2. Online, or LAN with **two PCs**. No single-player mode, no same-screen co-op |
+| **Platforms** | Windows and Linux on Steam (the Steam client is required) |
+| **Length** | Prologue + 5 chapters, 45–60 min each, about **4–6 hours** total |
+| **Tone** | **Dark but hopeful.** Scary, lonely and sad along the way, with a warm, bittersweet ending |
+| **Age target** | Around PEGI 12 / ESRB T. Fear and tension, implied danger, no gore |
+| **Language** | No dialogue. Menus in English at launch, more Steam languages later |
+| **Price** | TBD (see [ROADMAP.md](ROADMAP.md#open-decisions)) |
 
 ## 2. Design pillars
 
 Every feature must serve at least one pillar. If it serves none, cut it.
 
-1. **Separated, never alone.** The players are split apart physically, but the game is about their bond. They help each other *through the world*, not by touching.
-2. **Small in a world too big.** Everything is huge, heavy and indifferent. Scale makes it scary and drives the puzzles: a doorknob is a climbing challenge and a sink is a lake.
-3. **Tension without combat.** There is no fighting. Danger is avoided by hiding, timing, distraction and teamwork. Being seen means a fast restart at a checkpoint.
-4. **Understandable, then demanding.** Each mechanic is taught safely, then combined, then put under pressure. The difficulty curve rises steadily ([PUZZLE_DESIGN.md](PUZZLE_DESIGN.md#difficulty-scaling)).
-5. **Show, don't tell.** No dialogue and almost no text. Story, hints and goals come from the environment, light and sound.
+1. **Separated, never alone.** The two halves are always apart until the finale. They help each other *through the world* and through a fragile voice connection, never by touching.
+2. **Small in a world too big.** Everything is huge, heavy and indifferent. Scale is both the horror and the puzzle.
+3. **Tension without combat.** No fighting. Danger is avoided by hiding, timing, distraction and teamwork.
+4. **Understandable, then demanding.** Each mechanic is taught safely, then combined, then put under pressure. Difficulty rises steadily ([PUZZLE_DESIGN.md](PUZZLE_DESIGN.md#difficulty-scaling)).
+5. **Show, don't tell.** No dialogue, no lore text. Story and hints come from places, objects, light, sound and wordless visions.
 
 ## 3. The core co-op concept: "influence, not interaction"
 
-The players **do not directly interact** (no carrying each other, no boosting, no handing items over, as a rule). Instead:
+The halves **never directly interact and never meet** before the final scene. Each player sees **only their own half's view** (no partner camera, no picture-in-picture). Everything they know about the other side comes from the voice, the marks, sounds through walls and rare glimpses.
 
 | Pattern | Example |
 |---|---|
-| **Cause → effect across a barrier** | Player A turns a valve. Water rises in Player B's room, so B can float a crate to reach a ledge. |
-| **Information asymmetry** | A sees symbols painted on the ceiling, B sees a lock with matching dials. B can only solve it if A signals. |
-| **Timing / simultaneity** | Two switches on two floors must be held at the same moment. |
-| **Distraction** | A makes a noise in their room, which draws a threat away from B's path. |
-| **Light and shadow** | A moves a lamp, B's shadow-side of the room changes, and a hidden path appears or a threat is blinded. |
-| **Shared object, split control** | A long mechanism (a dumbwaiter, a counterweight) runs through both spaces. Each player controls one end. |
+| **Cause → effect across a barrier** | Light turns a valve. Water rises on Weight's side, lifting a crate to a ledge Weight can reach. |
+| **Information asymmetry** | Light sees symbols scratched on a ceiling. Weight has a lock with matching dials and can only solve it if Light describes them (voice) or marks them (marks). |
+| **Timing / simultaneity** | Two plates on two floors must be pressed within one second of each other. |
+| **Distraction** | Weight stomps to draw the keeper toward its side while Light sneaks past on the other side. |
+| **Light and shadow** | Light flares near a lamp lens that projects light into Weight's dark room, revealing a path for a few seconds. |
+| **Shared machine, split control** | A dumbwaiter, counterweight or set of gears runs through both spaces. Each half controls one part. |
 
-**Rare moments of contact** (reunions after a chapter, a single hand-reach) are reserved for big story beats. They hit hard *because* they are rare.
+### Glimpses, not meetings
 
-### Communication
+Players may **see** each other at rare, designed moments: through a keyhole, a crack, a flooded window, or across a gap too wide to cross. These are reserved for chapter ends and key story beats ([CHAPTERS.md](CHAPTERS.md)). **No touch and no shared space until the finale.**
 
-- Online: players use voice chat (Steam voice or external).
-- In-game **Call** button: the character makes a small sound and a visual ripple that the partner sees through walls (a ping). A second, "urgent" variant signals danger. Calls can be heard by threats in some areas, which adds risk.
+## 4. The two halves
 
-## 4. Players and characters
+Both are original characters. Visuals are in [ART_DIRECTION.md § Characters](ART_DIRECTION.md#characters).
 
-Two original characters (designs **TBD**; see [ART_DIRECTION.md](ART_DIRECTION.md#characters)). Working names: **Character A** and **Character B**.
+| | **Light** (the wisp-child) | **Weight** (the clay-child) |
+|---|---|---|
+| Look | A tiny, pale, semi-translucent child figure that glows from within | A tiny, solid child figure of clay or stone, cracked, with eyes that glint in the dark |
+| Body | Light, agile | Heavy, sturdy, slow |
+| Jump | High. Can fit through small gaps and vents | Low. Can't fit through small gaps |
+| Strength | Can't move heavy objects. Can carry small items | **Pushes and pulls heavy objects** |
+| Weight | Too light for heavy pressure plates | **Holds heavy plates. Breaks weak floors and boards** by jumping on them |
+| Special | **Glow + Flare** (see below) | **Stomp**: a ground shake that knocks loose hanging objects, triggers vibration sensors and makes a loud noise that lures keepers |
+| Water | **Floats** and paddles on the surface. Its glow **dims fast** in water. Fully dimmed = lost (respawn) | **Sinks.** Shallow water is fine. Deep water = lost (respawn) |
+| Darkness | Its own glow lets it see | **Afraid of the dark.** In unlit zones it moves slowly, can't sprint and sees almost nothing. Needs light from the world (lamps, mirrors, the Light half's flare reaching through gaps) |
+| Weakness | Water, wind (dims the glow), keepers that see light | Deep water, darkness, small gaps, high ledges |
 
-- Both share the same base moveset so either player can learn the game easily.
-- Each has **one asymmetric trait** that shapes which side of a puzzle they get. *Proposal (TBD):*
-  - **A, "the Light":** carries a small light source. It can light dark areas, cast shadows onto B's side and scare light-shy creatures. It is fragile and must be guarded from water and wind.
-  - **B, "the Weight":** heavier and sturdier. It can push and pull large objects, hold down pressure plates and ring heavy bells. It can't jump as high and is afraid of the dark (needs light to move safely in dark zones).
-- Players choose a character in the lobby. A chapter can sometimes swap their routes.
+### Light's glow and flare (tunable defaults)
 
-### Base moveset (both characters)
+- **Glow:** always on. Lights a radius of about 3 m around Light. It reveals nearby hidden marks and textures, and makes Light visible to light-seeing threats.
+- **Flare:** a button press. A bright burst with a radius of about 8 m for 1.5 s. It reveals hidden things (light-reactive symbols, invisible platforms), scares light-shy small creatures, and triggers light sensors (also through windows and gaps into Weight's area). **Cooldown 6 s.**
+- **Dimming:** water, wind and certain hazards reduce the glow meter. It recovers out of danger. At zero, Light is lost and both respawn.
 
-Move, sprint, jump, crouch/sneak, climb (ledges, ropes, ladders), grab/push/pull, interact, hide (inside objects and under furniture), Call.
+### Shared base moveset
 
-## 5. World and story frame (TBD — proposals)
+Move, sprint, jump, crouch/sneak, climb (ledges, ropes, ladders), grab (small items for Light, heavy push/pull for Weight), interact (levers, valves, doors), hide (in objects, under furniture), **place mark**, **voice** (push-to-talk or open mic).
 
-The world, its inhabitants and the story are **original** and still open. The frame we work toward:
+Players pick a half in the lobby. On **chapter select replays** they can switch halves.
 
-- **Setting proposal:** a single colossal, decaying building, possibly half-flooded and half-mechanical. Each chapter is one "region" of it with its own mood and threat.
-- **Antagonists:** large, unsettling inhabitants who don't fight. They patrol, sense and grab. Each region has one signature threat with readable rules (it hears, or it sees only in light, or it follows vibrations).
-- **Story:** told through the environment only. Big beats happen when the two characters' paths cross.
+## 5. Communication: the spirit voice and the marks
 
-### Chapter structure (draft)
+### Spirit voice (built-in voice chat)
 
-| # | Chapter (working name) | New mechanic focus | Threat focus |
-|---|---|---|---|
-| 0 | Prologue — Waking | Movement, Call, first cross-wall switch | None (safe) |
-| 1 | The Lower Floors | Levers, counterweights, cause → effect | Slow patroller (sound-based) |
-| 2 | The Waterworks | Water levels, floating objects, timing | Something under the water |
-| 3 | The Dark Wing | Light and shadow, information asymmetry | Light-sensitive threat |
-| 4 | The Machinery | Simultaneous actions, moving mechanisms, longer chains | Multiple patrols |
-| 5 | The Top / Escape | All mechanics combined under pressure; chase sequences | Final threat |
+- Voice is part of the world. The halves hear each other **as a voice inside their head**: soft, clear and intimate, with a gentle echo and a fading tail, like a thought drifting away.
+- Implemented with Steam Voice plus a "spirit" audio effect chain (see [ARCHITECTURE.md § Voice](ARCHITECTURE.md#spirit-voice-system)).
+- Options: open mic or push-to-talk, input and output volume, mute partner, and a "speaking" indicator (a soft pulse at the screen edge) for accessibility.
 
-## 6. Game loop
+### Connection loss (story-driven)
 
-**Moment to moment:** explore → spot the barrier → figure out what the *other* player can change → coordinate → act (often with timing) → advance.
+- In **specific story places** the voice connection fails: total darkness, deep water, deafening machinery, the keeper's "silence" rooms. Each is explained by the place, so players learn to predict it.
+- The effect: the voice fades out with a breathy static and the screen edges desaturate slightly. A clear UI cue appears ("the bond is quiet"). Voice returns smoothly when the zone ends.
+- During connection loss, **marks are the only communication**. Some puzzles are designed specifically for this ([PUZZLE_DESIGN.md](PUZZLE_DESIGN.md#connection-loss-puzzles)).
+- Where they happen: see each chapter in [CHAPTERS.md](CHAPTERS.md). They get longer and more frequent as the game goes on.
 
-**Room/puzzle loop:** enter a split space → each player reads their side → communicate → solve → short reunion or view of each other → next space.
+### Marks (glowing signs)
 
-**Chapter loop:** new region → learn its mechanic safely → combine it with older mechanics → set piece (chase or escape) → chapter end and a brief reunion.
+- The player aims and places a small glowing symbol on a surface. The partner sees it **through walls** as a soft glowing icon at that world position (shown in their own view only if the position is on screen, plus an edge arrow if it is off screen).
+- **4 symbols:** **Here / Look** (a circle), **Wait** (a hand), **Go / Now** (an arrow), **Danger** (a jagged mark).
+- Lasts 8 s. At most 2 active marks per player; placing a third removes the oldest. Placing has a 1 s cooldown.
+- A selection wheel on controller (hold button + stick) and mouse (hold key + flick). There are also quick-keys per symbol.
+- Some keepers notice marks in their area (light-seeing keepers in later chapters), which adds risk.
 
-## 7. Failure, checkpoints and fairness
+## 6. World and structure
 
-- Getting caught, falling or drowning → a short fade, then **both players** respawn at the last shared checkpoint. Puzzle state rolls back to the checkpoint.
-- Checkpoints are frequent (one per puzzle room at least). A restart should take under 5 seconds.
-- A threat's rules must be learnable. Every death should feel like the player's mistake, not the game's.
+The world is a series of **five completely different places**, one per chapter, plus a prologue. The places feel like they belong to one strange, dreamlike reality. The reason is the hidden truth (the private story bible (kept outside the public repo; ask the team)), revealed only at the end and hinted at along the way.
 
-## 8. Difficulty and progression
+| # | Chapter | Place | Keeper (working name) and sense | New mechanic focus |
+|---|---|---|---|---|
+| 0 | Prologue — *Waking* | Corners of the Giant House | None (safe) | Movement, voice, marks, first cross-wall puzzle |
+| 1 | *The Hushed House* | A giant's home: kitchen, nursery, cellar stairs, attic | **The Hush**: hearing | Levers, counterweights, cause → effect, noise |
+| 2 | *The Drowned Town* | Flooded streets, sinking houses, sewers | **The Wader**: feels vibrations in water | Water levels, floating, timing |
+| 3 | *The Lightless Deep* | Caves, mines, underground tunnels | **The Lampless**: sees only lit things | Light and shadow, info asymmetry, darkness |
+| 4 | *The Grinding Works* | A monstrous factory | **The Foreman**: patrols to a machine rhythm | Simultaneous actions, rhythm, long machines |
+| 5 | *The Last Show* | A decaying theater and carnival | **The Showkeeper**: spotlights + sound | Everything combined, chases, finale |
 
-Difficulty rises through **puzzle complexity**, not enemy stats. The full model is in [PUZZLE_DESIGN.md § Difficulty scaling](PUZZLE_DESIGN.md#difficulty-scaling).
+Full detail for each (rooms, puzzles, hints, voice-loss zones, set pieces, endings): [CHAPTERS.md](CHAPTERS.md).
 
-- There is no XP or upgrades. Progress means new places and mechanics.
-- **Collectibles (optional):** hidden objects in each chapter that only make sense as pairs (one found by each player). They unlock concept art or a secret ending (TBD).
+## 7. Story delivery
 
-## 9. Camera and presentation
+No words. Story comes through three channels, used in every chapter:
 
-- **2.5D:** full 3D environments and characters. Movement is mostly on a 2D plane (side-scrolling) with a few depth planes (see [ARCHITECTURE.md § 2.5D movement](ARCHITECTURE.md#25d-movement-model)).
-- The camera is a side view with slight perspective and a slow, cinematic drift.
-- **Split presentation:** when the players are apart the screen can be split dynamically. When they are in the same view, the screen merges into one shot.
-- Online: each player has their own full screen. Their camera favors their character and sometimes cuts to show the partner's side when something changes there.
+1. **Environmental details:** objects, drawings, toys and rooms that echo the hidden truth.
+2. **Shared visions:** at key moments **both players see the same short wordless vision at the same time**: a flash of a memory, 3–8 s long. Both players are frozen safely while it plays.
+3. **Chapter-end glimpses:** at the end of each chapter the halves see each other through a barrier (glass, a gap or water), followed by a short wordless scene. They never touch.
 
-## 10. Accessibility (baseline)
+The full reveal happens in the finale. **Secret visions** (see §10) add an extra scene to the ending.
 
-Fully remappable controls, controller and keyboard support, subtitles for any important sound cues (visual sound indicators), colorblind-safe puzzle signals (never color only), adjustable camera shake and flashing, and a "hold vs toggle" option for grab and sneak.
+## 8. Game loops
 
-## 11. Out of scope (for now)
+- **Moment to moment:** explore → spot the barrier → work out what the *other* half can change → talk or mark → act (often with timing) → advance.
+- **Room loop:** enter a split space → each player reads their side → communicate → solve → advance → occasionally a glimpse.
+- **Chapter loop:** new place → learn its mechanic safely → combine with older mechanics → keeper pressure → set piece (chase or escape) → chapter-end glimpse and vision.
 
-Single-player, more than 2 players, combat, procedural levels, crossplay with consoles, mod support.
+## 9. Failure, checkpoints and fairness
+
+- Caught by a keeper, a fall, Light fully dimmed, or Weight in deep water → a **cut-away**: the threat grabs, then a quick fade to black with a sound. **No gore and no shown death.** Both players respawn at the last checkpoint.
+- Checkpoints: at least one per puzzle room. A restart takes under 5 s. Puzzle state rolls back with it.
+- A keeper's senses are consistent and learnable. Every failure should feel like the players' mistake.
+
+## 10. Progression, secrets and replay
+
+- No XP and no upgrades. Progress means new places and mechanics.
+- **Secret visions:** 2–3 hidden per chapter (13 total, including the prologue's 1). Each needs **both halves to cooperate** to reach (e.g. one opens the way, the other enters). Finding one plays a short extra vision for both. **Finding all 13 adds an extra scene to the ending.**
+- **Chapter select:** any finished chapter can be replayed and halves can be swapped. Secrets found on replay count.
+- **Steam achievements:** chapter completion, secrets, and a few skill or fun challenges (list in [CHAPTERS.md § Achievements](CHAPTERS.md#achievements)).
+
+## 11. Difficulty and hints
+
+- **One difficulty.** Difficulty rises through puzzle complexity, not enemy stats ([PUZZLE_DESIGN.md](PUZZLE_DESIGN.md#difficulty-scaling)).
+- **Optional in-world hints** (on by default, can be turned off by the host):
+  - If a puzzle has been active for **3 min** without progress: a subtle hint (a glint on the key object, a soft sound).
+  - At **6 min:** a clearer hint (a stronger glow, a short camera nudge toward the key object on the player's own screen).
+  - Timings are tunable per puzzle. Hints never solve the puzzle.
+
+## 12. Camera and presentation
+
+- **2.5D:** full 3D places and characters. Movement is mostly on a side-scrolling plane with a few depth lanes ([ARCHITECTURE.md § 2.5D](ARCHITECTURE.md#25d-movement-model)).
+- **Each player has their own full screen on their own PC**, showing only their half. There is never a partner view.
+- The camera is a side view with slight perspective, a slow cinematic drift and per-room framing zones. A short camera move only when *your own* action changes something in *your own* view.
+
+## 13. Multiplayer setup
+
+- **Online:** a Steam lobby; invite a friend from the Steam friends list, or join by invite.
+- **LAN:** two PCs on the same network. Host and join via automatic LAN discovery (or direct IP). The Steam client must still be running (voice uses Steam).
+- **No same-machine co-op** (no split screen, no shared keyboard).
+- The host can pause for both. If a player disconnects, the game pauses and offers to wait or return to the menu.
+- **Saves:** both players keep their progress. Reaching a checkpoint or chapter end saves on both PCs, so either can host the next session.
+- **Friend's Pass** (one copy needed): decided together with the price, TBD.
+
+## 14. Accessibility
+
+Fully remappable controls (keyboard + mouse and controller), visual indicators for important sounds and for partner speech, colorblind-safe puzzle signals (never color only), camera shake and flash reduction, hold or toggle for grab, sneak and push-to-talk, separate volume sliders (master, music, SFX, ambience, voice), subtitles for the very few important non-voice cues, and the option to turn hints on or off.
+
+## 15. Out of scope
+
+Single-player; more than 2 players; same-screen or split-screen co-op; combat; procedural levels; consoles; mod support; spoken dialogue or written lore.
