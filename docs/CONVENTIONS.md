@@ -27,7 +27,8 @@ Follow the [official GDScript style guide](https://docs.godotengine.org/en/stabl
 | Private members | `_snake_case` | `_timer` |
 | Constants, enum values | `CONSTANT_CASE` | `MAX_LANES`, `State.CHASE` |
 | Signals | past tense `snake_case` | `activated`, `player_caught` |
-| Input actions | `p{n}_` prefix in local co-op | `p1_jump`, `p2_interact` |
+| Input actions | `snake_case` verbs (one player per machine, no prefixes) | `jump`, `interact`, `flare`, `stomp`, `place_mark`, `push_to_talk` |
+| UI strings | Translation keys, always through `tr()` | `tr("MENU_PLAY")` |
 | Levels | `ch{n}_{room}.tscn` | `ch1_stairwell_a.tscn` |
 | Puzzle specs | `P{chapter}-{nn}` | `P1-03` |
 
@@ -36,7 +37,9 @@ Follow the [official GDScript style guide](https://docs.godotengine.org/en/stabl
 - [ ] Does it change world state? Then it runs on the host only.
 - [ ] Is the client's request validated on the host (distance, cooldown, state)?
 - [ ] Is the result replicated (synchronizer or reliable RPC)?
-- [ ] Does it work in local co-op (both players local, no remote peer)?
+- [ ] Does it work with either player as host, on LAN (ENet) and online (Steam)?
+- [ ] Does each player get feedback on their own screen (there is no partner view)?
+- [ ] Does it still work inside a voice-loss zone (marks only)?
 - [ ] Is it included in `get_state()` / `set_state()` for checkpoints?
 
 ## Tests

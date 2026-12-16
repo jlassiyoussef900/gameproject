@@ -31,3 +31,7 @@ __pycache__/
 # Secrets
 .env
 *.pem
+
+# Private story bible (spoilers) - never commit
+docs/STORY.md
+STORY.md

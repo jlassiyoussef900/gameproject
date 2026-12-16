@@ -1,97 +1,138 @@
 # Puzzle Design Guide
 
-How we design, build and test co-op puzzles. Read [GAME_DESIGN.md § 3](GAME_DESIGN.md#3-the-core-co-op-concept-influence-not-interaction) first.
+How we design, build and test co-op puzzles. Read [GAME_DESIGN.md § 3–5](GAME_DESIGN.md#3-the-core-co-op-concept-influence-not-interaction) first. Chapter room plans are in [CHAPTERS.md](CHAPTERS.md).
 
 ## Rules every puzzle must follow
 
-1. **Both players are needed.** If one player can solve it alone, it is not a puzzle for this game. Test this explicitly: try to solo it.
-2. **No direct interaction.** Players affect each other *through the world* (mechanisms, light, water, noise), not by touching.
-3. **Both players have something to do.** Avoid "one player waits for 2 minutes". If one side is passive, give them an observation role (they see the clue) or a threat to manage.
-4. **Readable cause and effect.** When A acts, B must *see or hear* the result (camera nudge, sound, particles, light). No invisible effects.
-5. **Fair failure.** Failing resets fast and its cause is obvious.
-6. **No color-only signals.** Pair color with shape, symbol or sound.
-7. **Built from components.** Use the puzzle framework (Triggers, Receivers, Links). See [ARCHITECTURE.md § Puzzle framework](ARCHITECTURE.md#puzzle-framework).
+1. **Both halves are needed.** If one player can solve it alone, it doesn't belong in this game. Test this explicitly: try to solo it.
+2. **No direct interaction, no shared space.** Halves affect each other only *through the world*. They never touch and never stand in the same space (except in the finale).
+3. **Both players have something to do.** Avoid "one player waits for 2 minutes". A passive side gets an observation role (they see the clue) or a threat to manage.
+4. **Feedback on both screens, with no partner view.** Each player only ever sees their own half. So:
+   - The **actor** gets local feedback (the lever clunks, a chain runs into the wall, a sound travels away).
+   - The **receiver** sees or hears the result in their own view (the platform drops, a muffled clank comes through the wall, water rises).
+   - Never rely on a player seeing the other side.
+5. **Communicable.** Every piece of information one half must pass on can be expressed with **marks only** (here, wait, go, danger) as well as with voice, unless the puzzle is explicitly a voice puzzle and not in a connection-loss zone.
+6. **Fair failure.** Failure resets fast and its cause is obvious.
+7. **No color-only signals.** Pair color with shape, symbol or sound.
+8. **Built from components.** Use the puzzle framework ([ARCHITECTURE.md § Puzzle framework](ARCHITECTURE.md#puzzle-framework)).
+
+## Abilities available to puzzles
+
+| Light | Weight |
+|---|---|
+| High jump, small gaps and vents | Push and pull heavy objects |
+| Carry small items (keys, pebbles, fuses) | Hold heavy plates, break weak floors |
+| Glow (3 m), Flare (8 m, 1.5 s, 6 s cooldown) | Stomp: shake loose objects, vibration sensors, loud noise |
+| Floats on water (glow dims fast) | Sinks in deep water. Fine in shallow water |
+| Sees in the dark | Slow and nearly blind in darkness without world light |
 
 ## Puzzle building blocks
 
 | Block | Description |
 |---|---|
-| Switch / lever / valve | Toggles or holds a state |
-| Pressure plate | Active while weighted (by a character or an object) |
-| Counterweight / pulley | Moving one side moves the other, often across a barrier |
-| Water level | Raise or lower, floats objects, blocks or opens paths, threatens the Light character |
-| Light source / shadow | Reveals hidden things, scares light-shy threats, projects shadow paths |
-| Noise maker | Bell, falling object or Call. Attracts sound-sensitive threats |
-| Window / gap / crack | Lets players see each other's side (to share information) |
-| Timed mechanism | Opens for N seconds, so the partner must act fast |
-| Moving platform / dumbwaiter | Carries objects between the two spaces |
+| Lever / switch / valve | Toggles or holds a state |
+| Pressure plate (light / heavy) | Light plates take anything; heavy plates only take Weight or heavy objects |
+| Counterweight / pulley | One side moves the other, often across a barrier |
+| Water level | Raise or lower, float objects, open or close paths. A hazard for both halves in different ways |
+| Light sensor | Triggered by Light's flare or by redirected light (mirrors, lenses) |
+| Mirror / lens | Weight rotates it, light travels into other spaces |
+| Vibration sensor | Triggered by Weight's stomp |
+| Weak floor / boards | Weight breaks them, opening a path down for itself or dropping things onto the other side |
+| Noise maker | Bells, falling objects, stomps. Lures hearing-based keepers |
+| Gap / crack / keyhole / window | Lets light or sound pass between spaces. Rarely a glimpse |
+| Timed mechanism | Opens for N seconds |
+| Rhythm mechanism | Acts on a beat (Chapter 4+) |
+| Conveyor / moving platform / dumbwaiter | Carries objects between the two spaces |
+| Spotlight | A moving sight cone (Chapter 5) |
 | Hiding spot | Safe from threats while inside |
+| Voice-loss zone | Disables voice inside its volume, and only marks work |
 
 ## Puzzle archetypes
 
-1. **Relay:** A acts → B advances → B acts → A advances (a chain of hand-offs).
-2. **Simultaneous:** both act at the same moment (paired plates, a two-key lock).
-3. **Information split:** one sees the clue, the other has the lock.
-4. **Guard and go:** one distracts or blocks a threat while the other moves.
+1. **Relay:** A acts → B advances → B acts → A advances.
+2. **Simultaneous:** both act within a time window (default 1 s).
+3. **Information split:** one sees the clue, the other has the lock. Must be passable with marks *or* voice (rule 5).
+4. **Guard and go:** one distracts or blocks a keeper while the other moves.
 5. **Shared machine:** one mechanism spans both spaces. Each controls part of it.
-6. **Mirror:** the two rooms are mirrored versions. A change in one shows up differently in the other.
+6. **Light courier:** light has to travel from Light's side into Weight's (flare, mirrors, lenses).
+7. **Rhythm:** actions must land on a machine beat (Chapter 4+).
+
+## Connection-loss puzzles
+
+Inside voice-loss zones the only channel is **marks** (4 symbols, 8 s each, at most 2 active per player).
+
+- Design so the needed information fits **one or two marks**: "here", "now", "wait", "danger".
+- Information split puzzles in these zones must point to *where*, not *what* (marks can point to a dial, not spell a code).
+- Allow a little more time than in voiced rooms.
+- The first connection-loss room (P1-05) is a gentle teach room with no threat.
+- Zones are story-driven and announced by the place (darkness, deep water, deafening noise, the Hush's silence) so they never feel random.
 
 ## Difficulty scaling
 
-Difficulty grows along these **axes**. A puzzle's difficulty is roughly the sum of its levels. Introduce **one new axis level at a time**.
+Difficulty grows along these **axes**. Introduce **one new axis level at a time**.
 
 | Axis | Level 1 | Level 2 | Level 3 |
 |---|---|---|---|
 | **Steps** (actions in the chain) | 1–2 | 3–5 | 6+ with branches |
-| **Timing** | No time limit | Generous window | Tight or simultaneous windows |
-| **Information** | Both see everything | One side has a hidden clue | Clues split across both and must be combined |
-| **Threat** | None | Predictable patrol | Several threats, or a threat reacting to puzzle actions |
-| **Mechanic mix** | 1 mechanic | 2 combined | 3+ including mechanics from earlier chapters |
-| **Reversibility** | Free to retry | Some actions are one-way | Mistakes cost progress (reset to checkpoint) |
+| **Timing** | No time limit | Generous window (≥5 s) | Tight (≤2 s), simultaneous or rhythmic |
+| **Information** | Both see everything they need | One side has a hidden clue | Clues split across both, combined, possibly without voice |
+| **Communication** | Voice available | Short voice-loss sections | Long voice-loss, marks only, under pressure |
+| **Threat** | None | Predictable keeper patrol | Keeper reacting to puzzle actions, or several threats |
+| **Mechanic mix** | 1 mechanic | 2 combined | 3+ including earlier chapters |
+| **Reversibility** | Free to retry | Some actions are one-way | Mistakes cost progress (checkpoint reset) |
 
-### The teach → combine → pressure pattern (for each mechanic)
+### The teach → practice → combine → pressure → set piece pattern
 
-1. **Teach:** a safe room where the mechanic is the only thing going on (difficulty about 1–2 axes at level 1).
+1. **Teach:** a safe room where the new mechanic is the only thing going on.
 2. **Practice:** the same mechanic with a twist.
 3. **Combine:** mix it with a mechanic from an earlier chapter.
-4. **Pressure:** add timing or a threat.
-5. **Set piece:** a chase or escape that uses the mechanic under stress at the end of the chapter.
+4. **Pressure:** add timing, a keeper or voice loss.
+5. **Set piece:** a chase or escape at the end of the chapter.
 
 ### Chapter difficulty targets
 
-| Chapter | Max axis level | Typical puzzle |
+| Chapter | Max axis levels | Typical puzzle |
 |---|---|---|
 | 0 Prologue | 1 everywhere | Single relay |
-| 1 | Level 2 on Steps | Relay with 3–4 steps, one patrol |
-| 2 | Level 2 on Steps, Timing | Timed water puzzles |
-| 3 | Level 2–3 on Information | Split clues in the dark |
-| 4 | Level 3 on Steps, Timing | Long simultaneous machines |
-| 5 | Level 3 on most axes | Everything, under pursuit |
+| 1 Hushed House | Steps 2, Threat 2, Comms 2 (one gentle zone) | 3-step relay with noise |
+| 2 Drowned Town | Steps 2, Timing 2, Threat 2 | Timed water puzzles |
+| 3 Lightless Deep | Info 3, Comms 2–3 | Split clues in the dark |
+| 4 Grinding Works | Steps 3, Timing 3 | Long simultaneous and rhythmic machines |
+| 5 Last Show | Level 3 on most axes | Everything, under pursuit |
+
+### Target solve times (first-time pair)
+
+Teach under 2 min · Practice under 4 min · Combine under 6 min · Pressure under 8 min. Hints trigger at 3 and 6 min ([GAME_DESIGN.md § 11](GAME_DESIGN.md#11-difficulty-and-hints)).
 
 ## Puzzle spec template
 
-Every puzzle gets a spec file in `docs/puzzles/<chapter>_<id>_<name>.md` **before** it is built:
+Every puzzle gets a spec file in `docs/puzzles/P<chapter>-<nn>_<name>.md` **before** it is built:
 
 ```markdown
-# P1-03 Counterweight Stairwell
-- Chapter: 1   Room: stairwell_a
-- Archetype: Shared machine
-- Difficulty axes: Steps 2, Timing 1, Info 1, Threat 1, Mix 1, Reversibility 1
-- Player A side: …
-- Player B side: …
+# P1-04 Dining Hall Chandelier
+- Chapter: 1   Room: ch1_dining_hall
+- Type: Combine   Archetype: Shared machine + Guard and go
+- Difficulty axes: Steps 2, Timing 1, Info 1, Comms 1, Threat 2, Mix 2, Reversibility 1
+- Light side: …
+- Weight side: …
 - Solution steps: 1. … 2. … 3. …
-- What each player sees of the other's actions: …
+- Feedback: what the actor sees and hears / what the receiver sees and hears
+- Can it be solved with marks only? How?
 - Failure states and reset: …
-- Solo-proof check: why one player can't do it alone
-- Components used: PressurePlate, Counterweight, PuzzleLink(…)
+- Solo-proof check: why one half can't do it alone
+- Hints: 3 min hint … / 6 min hint …
+- Secrets in this room: …
+- Components used: HeavyPlate, Counterweight, NoiseEmitter, SequenceGate(…)
 ```
 
 ## Playtesting checklist
 
 - [ ] Tried to solve it solo: impossible.
 - [ ] Both players were active at least 50% of the time.
-- [ ] A first-time pair solved it in the target time (Teach under 2 min, Combine under 5 min, Pressure under 8 min).
-- [ ] Every cause/effect was noticed without hints.
-- [ ] Works online with ~150 ms simulated latency (see [ARCHITECTURE.md § Testing multiplayer](ARCHITECTURE.md#testing-multiplayer)).
-- [ ] Works in local co-op split screen.
-- [ ] Reset from the checkpoint restores the full puzzle state.
+- [ ] A first-time pair solved it within the target time.
+- [ ] Every cause → effect was noticed on **both** screens without hints.
+- [ ] Solvable with marks only (unless it is an explicit voice puzzle outside voice-loss zones).
+- [ ] Works online at about 150 ms latency + 2% loss, and on LAN ([ARCHITECTURE.md § Testing](ARCHITECTURE.md#testing-multiplayer)).
+- [ ] Works with either player as host.
+- [ ] A checkpoint reset restores the full puzzle state.
+- [ ] Hints at 3 and 6 min point to the right object.
